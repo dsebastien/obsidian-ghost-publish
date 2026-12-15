@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.4.1](https://github.com/dsebastien/obsidian-ghost-publish/compare/1.4.0...1.4.1) (2026-12-15)
+
+### Fixed
+
+- Lists keep their bullets when you export a note to PDF. The plugin's styles reset some of Obsidian's own styles. Now they apply only to the plugin itself.
+
 ## [1.4.0](https://github.com/dsebastien/obsidian-ghost-publish/compare/1.3.1...1.4.0) (2026-11-26)
 
 ### The link back to your note and the canonical URL are now two settings
@@ -215,6 +221,7 @@ uses the declarative settings API introduced in Obsidian 1.13.
 ### Features
 
 * **plugin:** implement Ghost Publish with configurable presets ([abf2e2c](https://github.com/dsebastien/obsidian-ghost-publish/commit/abf2e2cb907220e8793b0198c1d13c41acccadd4))
+
 
 
 

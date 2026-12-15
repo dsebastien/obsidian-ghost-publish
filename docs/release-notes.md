@@ -1,5 +1,11 @@
 # Release Notes
 
+## 1.4.1 (2026-12-15)
+
+### Fixed
+
+- Lists keep their bullets when you export a note to PDF. The plugin's styles reset some of Obsidian's own styles. Now they apply only to the plugin itself.
+
 ## 1.4.0 (2026-11-26)
 
 ### The link back to your note and the canonical URL are now two settings
