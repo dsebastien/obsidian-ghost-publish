@@ -17,7 +17,7 @@ export class ConfirmModal extends Modal {
         this.titleEl.setText(this.title)
         const { contentEl } = this
         contentEl.empty()
-        contentEl.createEl('p', { text: this.message })
+        contentEl.createEl('p', { text: this.message, cls: 'gp-confirm-message' })
 
         const footer = contentEl.createDiv({ cls: 'gp-modal-footer' })
         const confirmBtn = footer.createEl('button', { text: 'Confirm', cls: 'mod-warning' })

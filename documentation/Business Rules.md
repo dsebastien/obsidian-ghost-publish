@@ -51,6 +51,7 @@ This document defines the core business rules. These MUST be respected unless ex
 
 ## UI
 
+- **BR-UI-STYLES**: The stylesheet styles only this plugin. Obsidian loads `styles.css` into the whole app, so it must contain no global reset and no bare utility class. `scripts/styles.spec.ts` enforces this on the built file.
 - **BR-UI-1**: The panel displays an empty state (not a crash) when Ghost URL / Admin key are missing, OR when no presets are enabled. The empty state always offers an **Open settings** CTA.
 - **BR-UI-2**: The panel exposes a top-right **Refresh** button to re-read settings (e.g. after adding a preset).
 - **BR-UI-3**: Triage actions and queue mutations are optimistic. The card is hidden and the summary count updated on the click itself; the frontmatter write runs after. The note is held in `plugin.pendingMutations` and every list filters it out until the cached frontmatter shows the new state (`isTriageActionApplied` / `isRemovedFromQueue`), so a re-render cannot bring it back. A 'changed' event alone does not release it: while Obsidian indexes, events can carry stale frontmatter. `PENDING_LEAK_TIMEOUT_MS` (10 min) is only a leak guard. A failed write releases the note, re-renders the panel (the card returns), and shows a Notice. Reason: on slow file systems (cloud-synced vaults) the write takes long enough to make the panel feel stuck.

@@ -1,4 +1,17 @@
-@import 'tailwindcss';
+/* Tailwind's theme and utilities only, never `@import 'tailwindcss'`.
+
+   Obsidian loads this file into the whole app. The full import ships Preflight,
+   Tailwind's global reset, which removes the list markers from the PDF export
+   of every note.
+
+   `source(none)` stops Tailwind from scanning the repository. A scan emits every
+   utility name it finds, such as `.table` or `.hidden`, as an app-wide rule. So a
+   utility class on an element in TypeScript does nothing here: give the element a
+   plugin-prefixed class and use `@apply` below.
+
+   `theme(inline reference)` keeps Tailwind's variables out of `:root`. */
+@import 'tailwindcss/theme.css' layer(theme) theme(inline reference);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
 
 /*
  * Rows hosting an embedded block (the preset editor, the support section).
@@ -27,6 +40,10 @@
 .gp-textarea {
     @apply w-full text-xs;
     font-family: var(--font-monospace);
+}
+
+.gp-confirm-message {
+    @apply m-0;
 }
 
 .gp-modal-footer {
@@ -218,7 +235,7 @@
 }
 
 .gp-empty {
-    @apply text-sm italic p-3;
+    @apply m-0 text-sm italic p-3;
     color: var(--text-muted);
     background-color: var(--background-secondary);
     border-radius: var(--radius-s);
